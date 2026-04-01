@@ -1,0 +1,1 @@
+ALTER TABLE `user` ADD `id_endereco` int NOT NULL;

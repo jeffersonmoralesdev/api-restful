@@ -1,16 +1,37 @@
-const express = require("express");
+import express from "express";
+import { db } from "../../db/index.ts";
+import { endereco, user } from "../../db/schema.ts";
+import { eq } from "drizzle-orm";
 const router = express.Router();
 
-router.get("/", (req, res) => {
-  try {
-    console.log("server funcionando ok");
-    res.json({
-      req: "GET",
-      route: "http://127.0.0.1:3350/",
-    });
-  } catch (error) {
-    throw new Error("server error!!! Verify");
-  }
+router.get("/", async (req, res) => {
+  const users = await db
+    .select()
+    .from(user)
+    .innerJoin(endereco, eq(user.id_endereco, endereco.id_endereco));
+  console.dir(users, { depth: null });
+
+  res.json({
+    req: "GET",
+    route: "http://127.0.0.1:3350/",
+    users,
+  });
+  //console.log("rodou!!!")
+
+  /* try {
+    const users = await db.select().from(user).leftJoin(endereco,eq(user.id_endereco, endereco.id_endereco));
+
+    /*const users = await db.query.endereco.findMany({
+      with:{
+        user:true
+      }
+    })*/
+  /* 
+    
+    } catch (error) {
+    throw new Error("server error!!! Verify",error);
+  
+  }*/
 });
 
 router.post("/register-user", (req, res) => {
@@ -56,7 +77,6 @@ router.delete("/delete-user/:id", (req, res) => {
 
 router.get("/list-all-users", (req, res) => {
   try {
-    
     res.json({
       req: "GET",
       route: "http://127.0.0.1:3350/list-all-users",
@@ -66,4 +86,4 @@ router.get("/list-all-users", (req, res) => {
   }
 });
 
-module.exports = router;
+export default router;

@@ -1,5 +1,5 @@
-const express = require ("express")
-const routesUser = require("./routes/user/index")
+import express from "express"
+import routesUser from "./routes/user/index.js"
 
 const app = express()
 
